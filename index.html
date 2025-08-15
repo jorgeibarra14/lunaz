@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rancho Lunaz - Frambuesas de la Naturaleza</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #f8f9fa;
+            background: #0a0a0a;
+            overflow-x: hidden;
+        }
+
+        /* Efectos de fondo animado con naturaleza */
+        .nature-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(ellipse at center, #1a1a1a 0%, #000 70%);
+        }
+
+        .nature-bg::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(34, 139, 34, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 30%, rgba(85, 107, 47, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 40% 70%, rgba(50, 205, 50, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(107, 142, 35, 0.05) 0%, transparent 50%);
+            animation: naturalGlow 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes naturalGlow {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.7; }
+        }
+
+        /* Partículas de naturaleza flotantes */
+        .nature-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .leaf, .seed, .glow-particle {
+            position: absolute;
+            animation: floatNature 15s linear infinite;
+        }
+
+        .leaf {
+            width: 12px;
+            height: 18px;
+            background: linear-gradient(45deg, #228B22, #32CD32);
+            border-radius: 0 100% 0 100%;
+            opacity: 0.6;
+        }
+
+        .seed {
+            width: 6px;
+            height: 6px;
+            background: radial-gradient(circle, #8B4513, #654321);
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+
+        .glow-particle {
+            width: 4px;
+            height: 4px;
+            background: #90EE90;
+            border-radius: 50%;
+            box-shadow: 0 0 15px #90EE90;
+            opacity: 0.8;
+        }
+
+        @keyframes floatNature {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-20vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Hero Section con efecto bosque */
+        .hero {
+            height: 100vh;
+            background: 
+                linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(20, 20, 20, 0.9)),
+                radial-gradient(ellipse at center bottom, rgba(34, 139, 34, 0.3) 0%, transparent 60%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #f8f9fa;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><filter id="glow"><feGaussianBlur stdDeviation="3" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(%23glow)"><circle cx="100" cy="100" r="3" fill="%2332CD32" opacity="0.6"/><circle cx="300" cy="150" r="2" fill="%2390EE90" opacity="0.8"/><circle cx="500" cy="80" r="4" fill="%23228B22" opacity="0.5"/><circle cx="700" cy="200" r="2" fill="%23ADFF2F" opacity="0.7"/><circle cx="900" cy="120" r="3" fill="%2332CD32" opacity="0.6"/><circle cx="200" cy="300" r="2" fill="%2390EE90" opacity="0.8"/><circle cx="600" cy="350" r="3" fill="%23228B22" opacity="0.6"/><circle cx="1000" cy="280" r="2" fill="%23ADFF2F" opacity="0.7"/></g></svg>') center/cover;
+            animation: twinkle 3s ease-in-out infinite alternate;
+            z-index: 1;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.5; }
+            100% { opacity: 0.9; }
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 20px;
+            animation: forestEmerge 2s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 30px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #90EE90, #32CD32, #228B22);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(144, 238, 144, 0.5);
+            animation: naturalGlow 3s ease-in-out infinite alternate;
+            position: relative;
+        }
+
+        .hero h1::after {
+            content: '🌿';
+            position: absolute;
+            top: -20px;
+            right: -60px;
+            font-size: 3rem;
+            animation: leafSway 4s ease-in-out infinite;
+        }
+
+        @keyframes leafSway {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        .hero p {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: #c9d1d9;
+            text-shadow: 0 0 20px rgba(201, 209, 217, 0.3);
+            opacity: 0;
+            animation: fadeInNature 2s ease-out 0.5s forwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 20px 50px;
+            background: linear-gradient(45deg, #2d5016, #3d6b1f, #228B22);
+            color: #f8f9fa;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            transition: all 0.4s ease;
+            box-shadow: 
+                0 8px 25px rgba(34, 139, 34, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(144, 238, 144, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 
+                0 15px 40px rgba(34, 139, 34, 0.6),
+                0 0 30px rgba(144, 238, 144, 0.4);
+            border-color: rgba(144, 238, 144, 0.6);
+        }
+
+        @keyframes forestEmerge {
+            from {
+                opacity: 0;
+                transform: translateY(100px) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes fadeInNature {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Navegación orgánica */
+        .nav {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(20px);
+            padding: 15px 40px;
+            border-radius: 50px;
+            z-index: 1000;
+            border: 2px solid rgba(144, 238, 144, 0.2);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .nav.scrolled {
+            background: rgba(0, 0, 0, 0.95);
+            border-color: rgba(144, 238, 144, 0.4);
+            box-shadow: 
+                0 12px 40px rgba(0, 0, 0, 0.7),
+                0 0 20px rgba(144, 238, 144, 0.1);
+        }
+
+        .nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #c9d1d9;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 16px;
+            border-radius: 25px;
+        }
+
+        .nav a:hover {
+            color: #90EE90;
+            background: rgba(144, 238, 144, 0.1);
+            transform: translateY(-2px);
+            text-shadow: 0 0 10px rgba(144, 238, 144, 0.5);
+        }
+
+        /* Secciones con estilo natural */
+        .section {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3.5rem;
+            margin-bottom: 80px;
+            background: linear-gradient(135deg, #90EE90, #32CD32);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            text-shadow: 0 0 20px rgba(144, 238, 144, 0.3);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #32CD32, transparent);
+            border-radius: 2px;
+            box-shadow: 0 0 10px rgba(50, 205, 50, 0.5);
+        }
+
+        /* Sección Acerca de con efecto bosque */
+        .about {
+            background: 
+                radial-gradient(ellipse at center, rgba(20, 40, 20, 0.3) 0%, transparent 70%),
+                linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(10, 20, 10, 0.9));
+            position: relative;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(34, 139, 34, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(50, 205, 50, 0.08) 0%, transparent 40%);
+            animation: breathingForest 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes breathingForest {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.7; }
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-text {
+            font-size: 1.3rem;
+            line-height: 2;
+            color: #e1e8e1;
+        }
+
+        .about-text p {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            border-left: 4px solid #32CD32;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .about-text p:hover {
+            background: rgba(0, 0, 0, 0.6);
+            transform: translateX(10px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 
+                0 25px 60px rgba(0, 0, 0, 0.4),
+                0 0 40px rgba(34, 139, 34, 0.2);
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: all 0.5s ease;
+        }
+
+        .about-image:hover {
+            transform: perspective(1000px) rotateY(0deg) scale(1.02);
+            box-shadow: 
+                0 35px 80px rgba(0, 0, 0, 0.6),
+                0 0 60px rgba(34, 139, 34, 0.4);
+        }
+
+        .raspberry-placeholder {
+            width: 100%;
+            height: 450px;
+            background: 
+                linear-gradient(135deg, rgba(34, 139, 34, 0.9), rgba(50, 205, 50, 0.8)),
+                radial-gradient(circle at center, rgba(144, 238, 144, 0.3) 0%, transparent 70%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f8f9fa;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .raspberry-placeholder::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            animation: sparkle 8s linear infinite;
+        }
+
+        @keyframes sparkle {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Galería de ranchos estilo natural */
+        .gallery {
+            background: 
+                linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(15, 25, 15, 0.8)),
+                radial-gradient(ellipse at center, rgba(34, 139, 34, 0.05) 0%, transparent 70%);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 50px;
+            margin-top: 60px;
+        }
+
+        .gallery-item {
+            background: 
+                linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(20, 30, 20, 0.9));
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.5s ease;
+            position: relative;
+            border: 1px solid rgba(144, 238, 144, 0.2);
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(144, 238, 144, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-15px) rotateX(5deg);
+            box-shadow: 
+                0 35px 70px rgba(0, 0, 0, 0.7),
+                0 0 40px rgba(34, 139, 34, 0.3);
+            border-color: rgba(144, 238, 144, 0.4);
+        }
+
+        .gallery-item-image {
+            height: 280px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-item-content {
+            padding: 40px;
+        }
+
+        .gallery-item-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #90EE90;
+            text-shadow: 0 0 10px rgba(144, 238, 144, 0.3);
+        }
+
+        .gallery-item-content p {
+            color: #c9d1d9;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* Sección de procesos con tema bosque */
+        .process {
+            background: 
+                linear-gradient(135deg, rgba(0, 0, 0, 0.95), rgba(10, 20, 10, 0.9)),
+                radial-gradient(ellipse at center top, rgba(34, 139, 34, 0.1) 0%, transparent 60%);
+            position: relative;
+        }
+
+        .process::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="organic" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="%2332CD32" opacity="0.1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23organic)"/></svg>');
+            animation: organicFlow 20s linear infinite;
+        }
+
+        @keyframes organicFlow {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(20px, 20px); }
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            margin-top: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .process-step {
+            text-align: center;
+            padding: 50px 30px;
+            background: 
+                linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(20, 30, 20, 0.8));
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            transition: all 0.5s ease;
+            border: 2px solid rgba(144, 238, 144, 0.2);
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .process-step::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(144, 238, 144, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .process-step:hover::before {
+            left: 100%;
+        }
+
+        .process-step:hover {
+            background: 
+                linear-gradient(135deg, rgba(20, 40, 20, 0.8), rgba(30, 50, 30, 0.9));
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(144, 238, 144, 0.4);
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.5),
+                0 0 30px rgba(34, 139, 34, 0.3);
+        }
+
+        .process-step-icon {
+            width: 100px;
+            height: 100px;
+            background: 
+                radial-gradient(circle, #32CD32, #228B22);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 2.5rem;
+            color: #f8f9fa;
+            box-shadow: 
+                0 15px 30px rgba(34, 139, 34, 0.4),
+                inset 0 2px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .process-step:hover .process-step-icon {
+            transform: rotateY(180deg) scale(1.1);
+            box-shadow: 
+                0 20px 40px rgba(34, 139, 34, 0.6),
+                0 0 25px rgba(144, 238, 144, 0.4);
+        }
+
+        .process-step h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #90EE90;
+            text-shadow: 0 0 10px rgba(144, 238, 144, 0.3);
+        }
+
+        /* Footer natural */
+        .footer {
+            background: 
+                linear-gradient(135deg, rgba(0, 0, 0, 0.95), rgba(10, 20, 10, 0.9)),
+                radial-gradient(ellipse at center, rgba(34, 139, 34, 0.1) 0%, transparent 60%);
+            color: #c9d1d9;
+            text-align: center;
+            padding: 80px 0;
+            border-top: 2px solid rgba(144, 238, 144, 0.2);
+            position: relative;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #32CD32, transparent);
+            box-shadow: 0 0 10px rgba(50, 205, 50, 0.5);
+        }
+
+        .footer h3 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #90EE90, #32CD32);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px rgba(144, 238, 144, 0.3);
+        }
+
+        .footer p {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .footer p:hover {
+            color: #90EE90;
+            text-shadow: 0 0 10px rgba(144, 238, 144, 0.3);
+        }
+
+        /* Animaciones mejoradas de scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(80px) scale(0.9);
+            transition: all 1s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Efectos de cursor personalizado */
+        body {
+            cursor: none;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #32CD32, transparent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+            box-shadow: 0 0 20px rgba(50, 205, 50, 0.6);
+        }
+
+        .custom-cursor.clicking {
+            transform: scale(1.5);
+            background: radial-gradient(circle, #90EE90, transparent);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.5rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            
+            .nav ul {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav {
+                position: relative;
+                top: 0;
+                transform: none;
+                margin: 20px;
+                border-radius: 20px;
+            }
+            
+            .section-title {
+                font-size: 2.8rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Efectos de viento en las hojas */
+        .wind-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .wind-leaf {
+            position: absolute;
+            width: 15px;
+            height: 20px;
+            background: linear-gradient(45deg, #228B22, #32CD32);
+            border-radius: 0 100% 0 100%;
+            animation: windBlow 12s ease-in-out infinite;
+        }
+
+        @keyframes windBlow {
+            0% {
+                transform: translateX(-20px) translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateX(100vw) translateY(-20vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cursor personalizado -->
+    <div class="custom-cursor" id="cursor"></div>
+
+    <!-- Fondo natural animado -->
+    <div class="nature-bg"></div>
+
+    <!-- Partículas de naturaleza -->
+    <div class="nature-particles" id="natureParticles"></div>
+
+    <!-- Efecto de viento -->
+    <div class="wind-effect" id="windEffect"></div>
+
+    <!-- Navegación -->
+    <nav class="nav" id="navbar">
+        <ul>
+            <li><a href="#inicio">🌱 Inicio</a></li>
+            <li><a href="#acerca">🍃 Nuestra Tierra</a></li>
+            <li><a href="#ranchos">🌿 Campos</a></li>
+            <li><a href="#proceso">🌾 Cultivo</a></li>
+            <li><a href="#contacto">🌳 Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Rancho Lunaz</h1>
+            <p>Donde la Naturaleza Cultiva Perfección</p>
+            <a href="#acerca" class="cta-button">Explora Nuestro Bosque 🍃</a>
+        </div>
+    </section>
+
+    <!-- Sección Acerca de -->
+    <section class="section about" id="acerca">
+        <div class="container">
+            <h2 class="section-title fade-in">🌿 Arraigados en la Naturaleza</h2>
+            <div class="about-content">
+                <div class="about-text fade-in">
+                    <p>En <strong>Rancho Lunaz</strong>, somos guardianes de la tierra y cultivadores de sueños. Nuestro hogar se extiende por hectáreas de naturaleza pura, donde cada frambuesa nace del amor entre la tierra fértil y el cuidado ancestral.</p>
+                    
+                    <p>Como una familia que ha crecido junto a sus cultivos durante generaciones, entendemos el lenguaje silencioso de la naturaleza. Cada amanecer trae nuevas promesas, cada gota de rocío alimenta nuestros frutos con la esencia misma de la vida.</p>
+                    
+                    <p>Nuestras frambuesas no son solo frutos; son testimonios de la armonía perfecta entre el hombre y la naturaleza, cultivadas bajo cielos abiertos donde el viento susurra secretos de crecimiento y la tierra abraza cada semilla con ternura maternal.</p>
+                </div>
+                <div class="about-image fade-in">
+                    <div class="raspberry-placeholder">
+                        🌱 Campos Lunaz - Donde Crece la Magia 🌱
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería de Ranchos -->
+    <section class="section gallery" id="ranchos">
+        <div class="container">
+            <h2 class="section-title fade-in">🌾 Nuestros Santuarios Naturales</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item fade-in">
+                    <div class="gallery-item-image">
+                        <div class="raspberry-placeholder">🌲 Bosque Norte - Cuna de Frambuesas Silvestres</div>
+                    </div>
+                    <div class="gallery-item-content">
+                        <h3>🌲 Bosque Norte</h3>
+                        <p>Nuestro santuario más salvaje, donde las frambuesas crecen protegidas por robles centenarios. Aquí, 8 hectáreas de cultivo orgánico se fusionan con el ecosistema natural, creando un paraíso donde cada fruto absorbe la sabiduría milenaria del bosque.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item fade-in">
+                    <div class="gallery-item-image">
+                        <div class="raspberry-placeholder">🌿 Pradera Sur - Océano Verde de Vida</div>
+                    </div>
+                    <div class="gallery-item-content">
+                        <h3>🌿 Pradera Sur</h3>
+                        <p>Una extensión dorada donde el viento danza entre las plantas de frambuesa. Con sistemas de riego alimentados por manantiales naturales, este campo de 6 hectáreas produce las frambuesas más dulces, besadas por el sol y mecidas por brisas purificadoras.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item fade-in">
+                    <div class="gallery-item-image">
+                        <div class="raspberry-placeholder">🌱 Viveros Lunaz - Laboratorio de la Naturaleza</div>
+                    </div>
+                    <div class="gallery-item-content">
+                        <h3>🌱 Viveros Ancestrales</h3>
+                        <p>Estructuras que respiran con la naturaleza, construidas con materiales nobles que permiten el flujo perfecto de aire y luz. Aquí cultivamos durante todo el año, manteniendo la temperatura ideal a través de métodos naturales y energías renovables.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item fade-in">
+                    <div class="gallery-item-image">
+                        <div class="raspberry-placeholder">🔬 Tierra de Experimentación Orgánica</div>
+                    </div>
+                    <div class="gallery-item-content">
+                        <h3>🔬 Laboratorio Verde</h3>
+                        <p>Nuestro centro de innovación natural, donde exploramos nuevas variedades de frambuesas mediante cruces naturales. Un espacio sagrado de 2 hectáreas donde la ciencia abraza a la naturaleza para crear el futuro sostenible de nuestros cultivos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Procesos -->
+    <section class="section process" id="proceso">
+        <div class="container">
+            <h2 class="section-title fade-in">🌾 El Ciclo Sagrado de la Vida</h2>
+            <div class="process-steps">
+                <div class="process-step fade-in">
+                    <div class="process-step-icon">🌱</div>
+                    <h3>Despertar de la Semilla</h3>
+                    <p>Seleccionamos semillas que han dormido en tierra bendecida por generaciones. Cada una es plantada con rituales de amor, en lechos preparados con compost ancestral y agua de manantial.</p>
+                </div>
+
+                <div class="process-step fade-in">
+                    <div class="process-step-icon">💧</div>
+                    <h3>Nutrición Natural</h3>
+                    <p>Nuestras plantas beben de sistemas de riego que imitan la lluvia natural. Utilizamos agua filtrada por rocas milenarias y fertilizantes orgánicos que nuestros abuelos perfeccionaron a través del tiempo.</p>
+                </div>
+
+                <div class="process-step fade-in">
+                    <div class="process-step-icon">🌸</div>
+                    <h3>Danza de la Polinización</h3>
+                    <p>Protegemos y celebramos a nuestras abejas nativas, verdaderas artistas de la polinización. Cada flor es un altar donde la vida se renueva, creando el milagro de la frambuesa perfecta.</p>
+                </div>
+
+                <div class="process-step fade-in">
+                    <div class="process-step-icon">🌙</div>
+                    <h3>Cosecha Lunar</h3>
+                    <p>Cosechamos siguiendo los ciclos lunares, cuando la naturaleza concentra toda su energía en los frutos. Cada frambuesa es recolectada a mano, con la delicadeza de quien toca un tesoro sagrado.</p>
+                </div>
+
+                <div class="process-step fade-in">
+                    <div class="process-step-icon">🎁</div>
+                    <h3>Preservación del Alma</h3>
+                    <p>Empacamos nuestras frambuesas en recipientes que respiran, manteniendo viva su esencia natural. Desde nuestros campos hasta su hogar, cada fruto conserva el alma de la tierra que lo vio nacer.</p>
+                </div>
+
+                <div class="process-step fade-in">
+                    <div class="process-step-icon">♻️</div>
+                    <h3>Ciclo Eterno</h3>
+                    <p>Todo regresa a la tierra. Los restos de la cosecha nutren el suelo para la próxima generación, manteniendo vivo el ciclo sagrado que ha alimentado a Rancho Lunaz durante décadas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contacto">
+        <div class="container">
+            <h3>🌿 Rancho Lunaz 🌿</h3>
+            <p>🌍 Donde la Naturaleza y la Tradición Danzan Juntas</p>
+            <p>📞 Conecta con la Tierra: +52 (33) 1234-5678</p>
+            <p>✉️ Semillas de Comunicación: info@rancholunaz.com</p>
+            <p>🗺️ Ubicados en el Corazón Verde de México</p>
+            <p style="margin-top: 40px; opacity: 0.7; font-style: italic;">
+                © 2025 Rancho Lunaz - Troonks Dev im a fucking beast 🍃
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Cursor personalizado que sigue el mouse
+        const cursor = document.getElementById('cursor');
+        let mouseX = 0, mouseY = 0;
+        let cursorX = 0, cursorY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        document.addEventListener('mousedown', () => {
+            cursor.classList.add('clicking');
+        });
+
+        document.addEventListener('mouseup', () => {
+            cursor.classList.remove('clicking');
+        });
+
+        // Animación suave del cursor
+        function animateCursor() {
+            cursorX += (mouseX - cursorX) * 0.1;
+            cursorY += (mouseY - cursorY) * 0.1;
+            cursor.style.left = cursorX + 'px';
+            cursor.style.top = cursorY + 'px';
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Efectos de scroll en la navegación
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Navegación suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animaciones de aparición al hacer scroll mejoradas
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -80px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 150);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Crear partículas de naturaleza dinámicamente
+        function createNatureParticles() {
+            const container = document.getElementById('natureParticles');
+            const particleTypes = ['leaf', 'seed', 'glow-particle'];
+            
+            setInterval(() => {
+                const particle = document.createElement('div');
+                const type = particleTypes[Math.floor(Math.random() * particleTypes.length)];
+                particle.className = type;
+                
+                // Posición aleatoria
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particle.style.animationDelay = Math.random() * 2 + 's';
+                
+                container.appendChild(particle);
+                
+                // Eliminar después de la animación
+                setTimeout(() => {
+                    if (particle.parentNode) {
+                        particle.parentNode.removeChild(particle);
+                    }
+                }, 20000);
+            }, 800);
+        }
+
+        // Crear efecto de viento con hojas
+        function createWindEffect() {
+            const container = document.getElementById('windEffect');
+            
+            setInterval(() => {
+                const leaf = document.createElement('div');
+                leaf.className = 'wind-leaf';
+                
+                // Posición y tamaño aleatorios
+                leaf.style.top = Math.random() * 100 + '%';
+                leaf.style.left = '-20px';
+                leaf.style.animationDuration = (Math.random() * 8 + 8) + 's';
+                leaf.style.animationDelay = Math.random() * 3 + 's';
+                
+                // Variaciones de color verde
+                const greenShades = ['#228B22', '#32CD32', '#90EE90', '#ADFF2F'];
+                const color1 = greenShades[Math.floor(Math.random() * greenShades.length)];
+                const color2 = greenShades[Math.floor(Math.random() * greenShades.length)];
+                leaf.style.background = `linear-gradient(45deg, ${color1}, ${color2})`;
+                
+                container.appendChild(leaf);
+                
+                // Eliminar después de la animación
+                setTimeout(() => {
+                    if (leaf.parentNode) {
+                        leaf.parentNode.removeChild(leaf);
+                    }
+                }, 15000);
+            }, 2000);
+        }
+
+        // Efecto parallax mejorado
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            const nature = document.querySelector('.nature-bg');
+            
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+            if (nature) {
+                nature.style.transform = `translateY(${scrolled * 0.1}px)`;
+            }
+        });
+
+        // Efectos hover mejorados para elementos de galería
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-20px) rotateX(8deg) rotateY(5deg)';
+                this.style.boxShadow = '0 40px 80px rgba(0, 0, 0, 0.8), 0 0 50px rgba(34, 139, 34, 0.4)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) rotateX(0) rotateY(0)';
+                this.style.boxShadow = '0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1)';
+            });
+        });
+
+        // Animación de respiración para el fondo
+        function breathingAnimation() {
+            const natureBg = document.querySelector('.nature-bg::before');
+            let scale = 1;
+            let growing = true;
+            
+            setInterval(() => {
+                if (growing) {
+                    scale += 0.001;
+                    if (scale >= 1.02) growing = false;
+                } else {
+                    scale -= 0.001;
+                    if (scale <= 0.98) growing = true;
+                }
+            }, 50);
+        }
+
+        // Efectos de sonido natural simulado con vibraciones visuales
+        function naturalPulse() {
+            const elements = document.querySelectorAll('.process-step-icon, .gallery-item');
+            elements.forEach((el, index) => {
+                setInterval(() => {
+                    el.style.transform += ' scale(1.02)';
+                    setTimeout(() => {
+                        el.style.transform = el.style.transform.replace(' scale(1.02)', '');
+                    }, 200);
+                }, 3000 + (index * 500));
+            });
+        }
+
+        // Inicializar efectos cuando la página esté cargada
+        window.addEventListener('load', () => {
+            createNatureParticles();
+            createWindEffect();
+            naturalPulse();
+            
+            // Animación de entrada para el título principal
+            const heroTitle = document.querySelector('.hero h1');
+            if (heroTitle) {
+                heroTitle.style.opacity = '0';
+                heroTitle.style.transform = 'translateY(50px) scale(0.5)';
+                
+                setTimeout(() => {
+                    heroTitle.style.transition = 'all 2s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                    heroTitle.style.opacity = '1';
+                    heroTitle.style.transform = 'translateY(0) scale(1)';
+                }, 500);
+            }
+        });
+
+        // Efectos de interacción mejorados
+        document.querySelectorAll('.cta-button, .nav a').forEach(element => {
+            element.addEventListener('mouseenter', function() {
+                this.style.textShadow = '0 0 20px rgba(144, 238, 144, 0.8)';
+            });
+            
+            element.addEventListener('mouseleave', function() {
+                this.style.textShadow = '';
+            });
+        });
+
+        // Cambio dinámico de colores basado en la hora
+        function dynamicNatureColors() {
+            const hour = new Date().getHours();
+            let primaryColor, secondaryColor;
+            
+            if (hour >= 6 && hour < 12) {
+                // Mañana - verdes más claros
+                primaryColor = '#90EE90';
+                secondaryColor = '#32CD32';
+            } else if (hour >= 12 && hour < 18) {
+                // Tarde - verdes intensos
+                primaryColor = '#32CD32';
+                secondaryColor = '#228B22';
+            } else {
+                // Noche - verdes más oscuros
+                primaryColor = '#228B22';
+                secondaryColor = '#2F4F2F';
+            }
+            
+            // Aplicar colores dinámicos
+            document.documentElement.style.setProperty('--dynamic-primary', primaryColor);
+            document.documentElement.style.setProperty('--dynamic-secondary', secondaryColor);
+        }
+
+        // Ejecutar cambio de colores cada minuto
+        setInterval(dynamicNatureColors, 60000);
+        dynamicNatureColors(); // Ejecutar inmediatamente
+
+        // Efecto de eco en elementos al hacer clic
+        document.addEventListener('click', function(e) {
+            const echo = document.createElement('div');
+            echo.style.position = 'fixed';
+            echo.style.left = e.clientX + 'px';
+            echo.style.top = e.clientY + 'px';
+            echo.style.width = '20px';
+            echo.style.height = '20px';
+            echo.style.background = 'rgba(144, 238, 144, 0.6)';
+            echo.style.borderRadius = '50%';
+            echo.style.pointerEvents = 'none';
+            echo.style.zIndex = '9999';
+            echo.style.transform = 'translate(-50%, -50%)';
+            echo.style.animation = 'echoRipple 1s ease-out forwards';
+            
+            document.body.appendChild(echo);
+            
+            setTimeout(() => {
+                document.body.removeChild(echo);
+            }, 1000);
+        });
+
+        // Añadir keyframe para el efecto echo
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes echoRipple {
+                0% {
+                    transform: translate(-50%, -50%) scale(0);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translate(-50%, -50%) scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
